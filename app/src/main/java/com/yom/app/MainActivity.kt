@@ -113,7 +113,7 @@ private fun Dashboard(vm: YomViewModel = viewModel()) {
                 item { WeatherCard(weather?.temperature, weather?.city.orEmpty(), weather?.code, weatherLoaded, onRetry = {
                     if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED || ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) vm.retryWeather() else showWeatherPermission = true
                 }) }
-                item { TasksCard(tasks, onCheck = { vm.updateTask(it.copy(done = !it.done)) }, onDelete = vm::deleteTask, onEdit = { vm.updateTask(it.copy(text = it)) }, onAdd = { sheet = "task" }) }
+                item { TasksCard(tasks, onCheck = { vm.updateTask(it.copy(done = !it.done)) }, onDelete = vm::deleteTask, onEdit = { task, text -> vm.updateTask(task.copy(text = text)) }, onAdd = { sheet = "task" }) }
                 item { WaterCard(count = water, goal = waterGoal, onTap = vm::setWater) }
                 item { SpendingCard(currency = currency.ifBlank { "ETB" }, total = monthTotal, entries = monthExpenses, onAdd = { sheet = "expense" }, onDelete = vm::deleteExpense) }
                 item {
