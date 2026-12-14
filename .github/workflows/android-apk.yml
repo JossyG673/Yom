@@ -43,7 +43,11 @@ jobs:
           if [[ $result -ne 0 ]]; then
             echo '### Gradle build diagnostics' >> "$GITHUB_STEP_SUMMARY"
             tail -n 100 build-output.log >> "$GITHUB_STEP_SUMMARY"
-            grep -E '(^e: |\.kt:[0-9]+:|What went wrong:|Execution failed for task|^\* What went wrong:|^> Task .*FAILED)' build-output.log | tail -n 40 | while IFS= read -r line; do echo "::error::$line"; done
+            while IFS= read -r line; do
+              line=${line//'%'/'%25'}
+              line=${line//$'\r'/'%0D'}
+              echo "::error title=Gradle output::$line"
+            done < <(tail -n 50 build-output.log)
           fi
           exit "$result"
       - name: Upload APK
